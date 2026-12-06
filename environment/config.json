@@ -1,0 +1,10 @@
+{
+  "server": {
+    "port": ":8080"
+  },
+  "database": {
+    "postgre": {
+      "url": "postgres://postgres:postgres@127.0.0.1:5432/profile_db?sslmode=disable"
+    }
+  }
+}
