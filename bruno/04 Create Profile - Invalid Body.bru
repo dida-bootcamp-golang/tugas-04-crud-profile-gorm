@@ -1,0 +1,23 @@
+meta {
+  name: 04 Create Profile - Invalid Body
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/profiles
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+  {"name": "Budi", "email": 
+}
+
+assert {
+  res.status: eq 400
+}

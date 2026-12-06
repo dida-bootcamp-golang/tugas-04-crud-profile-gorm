@@ -1,0 +1,21 @@
+meta {
+  name: 05 Create Profile - Missing Required Fields
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/profiles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "address": "Bandung"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

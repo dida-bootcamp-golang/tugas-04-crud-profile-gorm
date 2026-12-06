@@ -1,0 +1,15 @@
+meta {
+  name: 16 Delete Profile - Not Found
+  type: http
+  seq: 16
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/profiles/{{profileId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

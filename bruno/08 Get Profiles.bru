@@ -1,0 +1,22 @@
+meta {
+  name: 08 Get Profiles
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v1/profiles
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("list berisi profile yang baru dibuat", () => {
+    const ids = res.body.data.map((p) => p.id);
+    expect(ids).to.include(bru.getVar("profileId"));
+  });
+}

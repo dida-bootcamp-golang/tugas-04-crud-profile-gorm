@@ -1,0 +1,15 @@
+meta {
+  name: 11 Get Profile - Not Found
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/v1/profiles/999999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

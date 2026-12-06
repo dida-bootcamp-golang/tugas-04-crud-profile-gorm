@@ -1,0 +1,23 @@
+meta {
+  name: 07 Create Profile - Invalid Gender
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/profiles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Sinta",
+    "email": "sinta@mail.com",
+    "gender": "X"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

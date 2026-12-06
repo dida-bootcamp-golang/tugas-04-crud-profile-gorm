@@ -1,0 +1,40 @@
+meta {
+  name: 02 Create Profile
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/profiles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Budi Santoso",
+    "email": "{{email}}",
+    "phone": "081234567890",
+    "address": "Jl. Merdeka No. 1, Jakarta",
+    "gender": "L"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:pre-request {
+  bru.setVar("email", `budi.${Date.now()}@mail.com`);
+}
+
+script:post-response {
+  bru.setVar("profileId", res.body.data.id);
+}
+
+tests {
+  test("data tersimpan dengan id", () => {
+    expect(res.body.data.id).to.be.a("number");
+    expect(res.body.data.email).to.equal(bru.getVar("email"));
+  });
+}

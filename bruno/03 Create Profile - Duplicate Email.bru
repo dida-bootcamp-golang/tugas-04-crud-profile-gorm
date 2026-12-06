@@ -1,0 +1,23 @@
+meta {
+  name: 03 Create Profile - Duplicate Email
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/profiles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Budi Kedua",
+    "email": "{{email}}",
+    "gender": "L"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

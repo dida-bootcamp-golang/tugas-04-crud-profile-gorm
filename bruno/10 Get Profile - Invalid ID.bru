@@ -1,0 +1,15 @@
+meta {
+  name: 10 Get Profile - Invalid ID
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/profiles/abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

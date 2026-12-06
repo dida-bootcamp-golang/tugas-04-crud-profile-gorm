@@ -1,0 +1,23 @@
+meta {
+  name: 13 Update Profile - Not Found
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{baseUrl}}/api/v1/profiles/999999
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Tidak Ada",
+    "email": "tidak.ada@mail.com",
+    "gender": "P"
+  }
+}
+
+assert {
+  res.status: eq 404
+}

@@ -1,0 +1,15 @@
+meta {
+  name: 15 Get Deleted Profile
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/v1/profiles/{{profileId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

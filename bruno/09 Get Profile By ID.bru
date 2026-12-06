@@ -1,0 +1,16 @@
+meta {
+  name: 09 Get Profile By ID
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/v1/profiles/{{profileId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.id: eq {{profileId}}
+}

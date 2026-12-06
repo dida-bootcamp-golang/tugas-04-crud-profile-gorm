@@ -1,0 +1,15 @@
+meta {
+  name: 14 Delete Profile
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/profiles/{{profileId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
